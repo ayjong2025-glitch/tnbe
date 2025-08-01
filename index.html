@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>化療與免疫療法副作用全解析資訊圖表</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Brilliant Blues -->
+    <!-- Application Structure Plan: The infographic follows a narrative structure designed for comparison and understanding. It starts with a high-level introduction, then moves to a core "Mechanism Comparison" section using a two-column layout to directly contrast Chemo vs. Immuno. This is followed by a "Side Effect Profile" section visualizing the most common side effects for each treatment using Donut charts. The "Management Flow" section uses structured HTML/CSS to create a simple flowchart, guiding users from symptoms to home care to medical help. Finally, a high-impact "Emergency Red Flags" section uses strong visual cues. This narrative structure was chosen to guide the user from understanding the 'why' (mechanism) to the 'what' (side effects) and finally the 'how' (management), which is a logical and digestible flow for complex information. -->
+    <!-- Visualization & Content Choices: 1. Report Info: Core mechanisms of Chemo/Immuno. Goal: Compare. Viz: Two-column text layout with icons. Justification: Direct side-by-side comparison is the clearest way to explain the fundamental difference. 2. Report Info: Most common side effects. Goal: Inform/Compare. Viz: Donut charts for each treatment. Justification: Donut charts provide a quick, visual summary of the most frequent issues (e.g., Bone Marrow Suppression for Chemo, Skin Reactions for Immuno), making the data instantly accessible. 3. Report Info: Management process. Goal: Organize. Viz: Flowchart built with structured HTML/CSS and Tailwind. Justification: A visual flow from 'Symptom Occurs' to 'Seek Help' is more intuitive than a text list for explaining a process. 4. Report Info: White blood cell count timeline. Goal: Change. Viz: Line chart. Justification: A line chart is the best way to visually represent the predictable drop and recovery of white blood cells over time during chemotherapy. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #f8fafc; /* slate-50 */
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 45vh;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .flowchart-step {
+            position: relative;
+            padding: 1rem;
+            background-color: white;
+            border: 1px solid #e2e8f0; /* slate-200 */
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            text-align: center;
+        }
+        .flowchart-arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 4rem;
+            color: #94a3b8; /* slate-400 */
+            font-size: 2rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-6xl">
+
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-[#0B2D59] mb-3">化療與免疫療法</h1>
+            <h2 class="text-2xl md:text-3xl font-semibold text-[#3A5F8C]">副作用管理全解析</h2>
+            <p class="mt-4 max-w-3xl mx-auto text-slate-600">本指南旨在將複雜的醫療資訊轉化為清晰易懂的視覺化圖表，幫助您與家人了解、應對並管理治療期間的挑戰。</p>
+        </header>
+
+        <section id="mechanism" class="mb-16">
+            <h3 class="text-2xl font-bold text-center text-[#0B2D59] mb-8">核心機制比較：副作用從何而來？</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-2xl shadow-lg border-t-4 border-[#3A5F8C]">
+                    <h4 class="text-xl font-bold text-[#3A5F8C] mb-3">化學療法：廣泛攻擊</h4>
+                    <p class="text-slate-600 leading-relaxed">化療藥物如同「廣域砲擊」，旨在攻擊所有快速分裂的細胞。這雖然能有效殺死癌細胞，但同時也會波及體內其他正常的快速分裂細胞，如骨髓、毛囊、消化道黏膜細胞，因此副作用較為廣泛且可預期。</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-lg border-t-4 border-[#4A93A6]">
+                    <h4 class="text-xl font-bold text-[#4A93A6] mb-3">免疫療法：精準啟動</h4>
+                    <p class="text-slate-600 leading-relaxed">免疫療法則是「喚醒體內的軍隊」，活化自身免疫系統去識別並攻擊癌細胞。副作用源於這支軍隊有時會「過度反應」或「誤傷友軍」，攻擊到正常組織，產生類似自體免疫疾病的發炎反應，其發生時間與部位較不固定。</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="profile" class="mb-16">
+            <h3 class="text-2xl font-bold text-center text-[#0B2D59] mb-8">常見副作用樣貌</h3>
+            <p class="text-center text-slate-600 max-w-3xl mx-auto mb-10">雖然兩種療法的副作用都很多樣，但它們有各自最常見的影響範圍。以下圖表呈現了臨床上最頻繁報告的幾類副作用分佈。</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div>
+                    <h4 class="text-xl font-bold text-center text-[#3A5F8C] mb-4">化療常見副作用分佈</h4>
+                    <div class="chart-container">
+                        <canvas id="chemoChart"></canvas>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold text-center text-[#4A93A6] mb-4">免疫療法常見副作用分佈</h4>
+                    <div class="chart-container">
+                        <canvas id="immunoChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="timeline" class="mb-16 bg-white p-6 md:p-8 rounded-2xl shadow-lg">
+            <h3 class="text-2xl font-bold text-center text-[#0B2D59] mb-4">化療關鍵指標：白血球數值週期</h3>
+            <p class="text-center text-slate-600 max-w-3xl mx-auto mb-8">化療後，白血球（特別是嗜中性球）的數量下降有其可預測性，了解這個「危險期」是預防感染的關鍵。圖表顯示了典型的數值變化週期。</p>
+            <div class="chart-container h-96 max-h-[50vh]">
+                <canvas id="neutropeniaChart"></canvas>
+            </div>
+        </section>
+
+        <section id="management" class="mb-16">
+            <h3 class="text-2xl font-bold text-center text-[#0B2D59] mb-8">副作用管理流程</h3>
+            <p class="text-center text-slate-600 max-w-3xl mx-auto mb-10">當不適症狀出現時，可以遵循以下流程進行初步判斷與應對。關鍵在於及時溝通與正確處理。</p>
+            <div class="space-y-4 md:space-y-0 md:flex md:items-center md:justify-center md:space-x-4">
+                <div class="flowchart-step md:w-1/4">
+                    <div class="text-lg font-bold">1. 症狀出現</div>
+                    <p class="text-sm">記錄症狀的種類、時間與嚴重程度。</p>
+                </div>
+                <div class="flowchart-arrow">→</div>
+                <div class="flowchart-step md:w-1/4">
+                    <div class="text-lg font-bold">2. 居家照護</div>
+                    <p class="text-sm">依衛教資訊進行飲食調整、休息、口腔或皮膚護理等。</p>
+                </div>
+                <div class="flowchart-arrow">→</div>
+                <div class="flowchart-step md:w-1/4">
+                    <div class="text-lg font-bold">3. 評估狀況</div>
+                    <p class="text-sm">症狀是否緩解？是否出現下方所列的「紅旗警示」？</p>
+                </div>
+                <div class="flowchart-arrow">→</div>
+                <div class="flowchart-step md:w-1/4 bg-[#0B2D59] text-white">
+                    <div class="text-lg font-bold">4. 聯繫醫療團隊</div>
+                    <p class="text-sm">若症狀持續、惡化或出現警示，請立即聯繫您的醫師或護理師。</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="red-flags" class="bg-red-100 border-l-8 border-red-600 p-6 md:p-8 rounded-r-2xl shadow-2xl">
+            <h3 class="text-3xl font-bold text-red-800 mb-4">🔴 緊急醫療警示 (紅旗症狀)</h3>
+            <p class="text-red-700 text-lg mb-6">若出現下列任何一項症狀，請不要等待，應立即尋求醫療協助或前往急診。這些是可能危及生命的嚴重併發症跡象。</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="flex items-center bg-white p-4 rounded-lg shadow">
+                    <span class="text-4xl mr-4">🌡️</span>
+                    <div>
+                        <div class="font-bold text-lg">發燒</div>
+                        <p class="text-sm text-slate-600">體溫 ≥ 38.3℃，或持續一小時 ≥ 38℃。</p>
+                    </div>
+                </div>
+                <div class="flex items-center bg-white p-4 rounded-lg shadow">
+                    <span class="text-4xl mr-4">😮‍💨</span>
+                    <div>
+                        <div class="font-bold text-lg">呼吸困難</div>
+                        <p class="text-sm text-slate-600">任何程度的喘、胸痛或呼吸不順。</p>
+                    </div>
+                </div>
+                <div class="flex items-center bg-white p-4 rounded-lg shadow">
+                    <span class="text-4xl mr-4">🩸</span>
+                    <div>
+                        <div class="font-bold text-lg">異常出血</div>
+                        <p class="text-sm text-slate-600">不明瘀青、血便/血尿、牙齦不止血。</p>
+                    </div>
+                </div>
+                <div class="flex items-center bg-white p-4 rounded-lg shadow">
+                    <span class="text-4xl mr-4">🤮</span>
+                    <div>
+                        <div class="font-bold text-lg">嚴重吐瀉</div>
+                        <p class="text-sm text-slate-600">藥物無效，無法進食飲水。</p>
+                    </div>
+                </div>
+                <div class="flex items-center bg-white p-4 rounded-lg shadow">
+                    <span class="text-4xl mr-4">🤕</span>
+                    <div>
+                        <div class="font-bold text-lg">意識改變</div>
+                        <p class="text-sm text-slate-600">嚴重頭痛、混亂、癲癇。</p>
+                    </div>
+                </div>
+                <div class="flex items-center bg-white p-4 rounded-lg shadow">
+                    <span class="text-4xl mr-4">💧</span>
+                    <div>
+                        <div class="font-bold text-lg">嚴重水腫</div>
+                        <p class="text-sm text-slate-600">尿量顯著減少、腳踝或身體腫脹。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        const chartTooltipPlugin = {
+            tooltip: {
+                callbacks: {
+                    title: function(tooltipItems) {
+                        const item = tooltipItems[0];
+                        let label = item.chart.data.labels[item.dataIndex];
+                        if (Array.isArray(label)) {
+                            return label.join(' ');
+                        }
+                        return label;
+                    }
+                }
+            }
+        };
+
+        function wrapLabel(label) {
+            const maxLength = 16;
+            if (typeof label === 'string' && label.length > maxLength) {
+                const words = label.split(' ');
+                const lines = [];
+                let currentLine = '';
+                words.forEach(word => {
+                    if ((currentLine + word).length > maxLength) {
+                        lines.push(currentLine.trim());
+                        currentLine = '';
+                    }
+                    currentLine += word + ' ';
+                });
+                lines.push(currentLine.trim());
+                return lines;
+            }
+            return label;
+        }
+
+        const chemoData = {
+            labels: ['骨髓功能抑制', '噁心嘔吐', '疲倦與無力', '口腔黏膜破損', '掉髮'],
+            datasets: [{
+                label: '化療副作用',
+                data: [40, 25, 15, 10, 10],
+                backgroundColor: [
+                    '#3A5F8C',
+                    '#4A93A6',
+                    '#82B4C3',
+                    '#B4D3DE',
+                    '#DCEAF2'
+                ],
+                borderColor: '#f8fafc',
+                borderWidth: 2
+            }]
+        };
+
+        const immunoData = {
+            labels: ['皮膚反應', '類流感症狀', '腸胃道問題', '內分泌失調', '肝臟問題'],
+            datasets: [{
+                label: '免疫療法副作用',
+                data: [35, 25, 20, 15, 5],
+                backgroundColor: [
+                    '#4A93A6',
+                    '#3A5F8C',
+                    '#82B4C3',
+                    '#B4D3DE',
+                    '#DCEAF2'
+                ],
+                borderColor: '#f8fafc',
+                borderWidth: 2
+            }]
+        };
+
+        const neutropeniaData = {
+            labels: ['第0天 (化療)', '第7天', '第10天 (低點)', '第14天', '第21天 (恢復)'],
+            datasets: [{
+                label: '嗜中性白血球數值 (示意)',
+                data: [5000, 2000, 500, 1500, 4500],
+                fill: true,
+                borderColor: '#3A5F8C',
+                backgroundColor: 'rgba(58, 95, 140, 0.2)',
+                tension: 0.4
+            }]
+        };
+
+        window.onload = function() {
+            const chemoCtx = document.getElementById('chemoChart').getContext('2d');
+            new Chart(chemoCtx, {
+                type: 'doughnut',
+                data: chemoData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' },
+                        ...chartTooltipPlugin
+                    }
+                }
+            });
+
+            const immunoCtx = document.getElementById('immunoChart').getContext('2d');
+            new Chart(immunoCtx, {
+                type: 'doughnut',
+                data: immunoData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' },
+                        ...chartTooltipPlugin
+                    }
+                }
+            });
+
+            const neutropeniaCtx = document.getElementById('neutropeniaChart').getContext('2d');
+            new Chart(neutropeniaCtx, {
+                type: 'line',
+                data: neutropeniaData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            title: {
+                                display: true,
+                                text: '細胞數 / microliter'
+                            }
+                        }
+                    },
+                    plugins: {
+                        ...chartTooltipPlugin
+                    }
+                }
+            });
+        };
+    </script>
+</body>
+</html>
